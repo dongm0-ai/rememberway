@@ -250,8 +250,10 @@ export const escapeHtml = (v) => String(v ?? "").replace(/[&<>"'`]/g, (ch) => ({
 const pinLabel = (c, i) => c.kind === "intersection" ? "✕" : (c.pin ?? String(i + 1));
 export const pinHtml = (c, i) => {
   const lbl = pinLabel(c, i), isX = lbl === "✕", isDot = lbl === "·";
-  const size = isX ? 20 : isDot ? 16 : 28, bg = isX ? "#8a5a00" : isDot ? "#7d8796" : "#2f6fe4";
-  return `<div title="${escapeHtml(c.name)}" style="width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;background:${bg};color:#fff;font-weight:800;border-radius:50%;border:2px solid #fff;font-size:${isX ? 11 : isDot ? 12 : 14}px;box-shadow:0 1px 4px rgba(0,0,0,.35)">${isDot ? "" : escapeHtml(lbl)}</div>`;
+  // 예상 후보지(GPS로 계산)가 동선에 들어간 정거장은 같은 번호 순서 안에서 보라 네모로 (일반 정거장은 파란 동그라미)
+  const pred = !isX && !isDot && Number.isInteger(c.predicted);
+  const size = isX ? 20 : isDot ? 16 : 28, bg = isX ? "#8a5a00" : isDot ? "#7d8796" : pred ? PRED_COLOR : "#2f6fe4";
+  return `<div title="${escapeHtml(c.name)}" style="width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;background:${bg};color:#fff;font-weight:800;border-radius:${pred ? "7px" : "50%"};border:2px solid #fff;font-size:${isX ? 11 : isDot ? 12 : 14}px;box-shadow:0 1px 4px rgba(0,0,0,.35)">${isDot ? "" : escapeHtml(lbl)}</div>`;
 };
 const pinTitle = (c, i) => { const l = pinLabel(c, i); return l === "·" || l === "✕" ? c.name : `${l}. ${c.name}`; };
 const pinAnchor = (c, i) => { const l = pinLabel(c, i); return l === "✕" ? 10 : l === "·" ? 8 : 14; };

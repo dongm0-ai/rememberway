@@ -132,8 +132,8 @@
       const t = tourLegs.get(c.name);
       const where = t ? `걸어서 약 ${Math.max(1, Math.round(t.acc / speed / 60))}분 (앞 장소에서 ${fmtM(t.leg)})` : c.distance_m != null ? `집에서 ${fmtM(c.distance_m)}` : null; // 위치를 못 찾은 곳은 reason 끝의 "거리 모름"으로 충분
       box.append(el("li", {},
-        el("span", { class: "n" }, i + 1),
-        el("div", {}, el("div", { class: "nm" }, c.name), el("div", { class: "why" }, [where, c.reason].filter(Boolean).join(" · "))),
+        el("span", { class: "n", style: Number.isInteger(c.predicted) ? "background:#7b3fe4;color:#fff;border-radius:8px" : null }, i + 1),
+        el("div", {}, el("div", { class: "nm" }, c.name, Number.isInteger(c.predicted) ? el("span", { class: "badge", style: "background:#7b3fe4;color:#fff" }, "예상 후보지") : ""), el("div", { class: "why" }, [where, c.reason].filter(Boolean).join(" · "))),
         el("div", { class: "acts" }, navLink(c, "길찾기"), el("button", { class: "edit", onclick: () => markChecked(c) }, "가 봤어요"))));
     });
     $("#list-count").textContent = list.length ? `${list.length}곳${checked.size > (clue.today_destination ? 1 : 0) ? ` · 확인함 ${checked.size - (clue.today_destination ? 1 : 0)}곳` : ""}` : "";
@@ -330,9 +330,29 @@
       const res = await mod.computeCandidates({ points: pts, clue, mode, home, profile, elderId: elder?.id ?? null, nowMs,
         authFetch: (b) => authFetch(b).catch(() => ({ ok: false })), api: quietApi, findPlaceLoose, findNearby });
       if (res.mock) mockBanner({ mock: true });
-      mod.renderCandidates(box, res, { el, nowMs });
-      if (L && view && res.motion && res.status !== "live") drawPrediction(L, view.map, { from: res.motion, path: res.path, reachM: res.reach, pins: res.top ?? [], trail: res.trail ?? [] });
+      const inRoute = res.status === "ok" && (res.top ?? []).some((c) => Number.isFinite(c.lat));
+      mod.renderCandidates(box, res, { el, nowMs, inRoute });
+      // 지도에는 예상 경로·닿는 범위·GPS 끊긴 곳만. 후보 핀은 따로 그리지 않고 돌아볼 동선의 정거장(보라 네모)으로 — 동선은 하나
+      if (L && view && res.motion && res.status !== "live") drawPrediction(L, view.map, { from: res.motion, path: res.path, reachM: res.reach, pins: [], trail: res.trail ?? [] });
+      if (inRoute) await mergePredicted(res.top, !res.motion?.fromClue);
     } catch { mod.renderCandidates(box, null, { el, message: "예상 후보지를 계산하지 못했어요. 아래 돌아볼 곳부터 확인해 주세요." }); }
+  }
+  // 예상 후보지 → 돌아볼 곳 동선에 넣는다 (동선은 하나, 2026-12-03 결정). 이미 같은 곳(이름 같음 또는 PRED_SAME_M 안)이면 그 장소에 표시만.
+  // 점수(priority.js)는 바꾸지 않는다. GPS로 계산한 후보(gpsBased)면 동선에서 먼저 들른다 — 가장 최근의 실제 위치 근거이고, 어르신은 가는 길에서 발견되는 경우가 많다
+  const PRED_SAME_M = 60;
+  let predictedFirst = false;
+  async function mergePredicted(top, gpsBased) {
+    predictedFirst = gpsBased;
+    for (const p of places) delete p.predicted;
+    for (const [k, c] of top.entries()) {
+      if (!Number.isFinite(c.lat) || !Number.isFinite(c.lng)) continue;
+      const same = places.find((p) => p.name === c.name || (p.lat && haversineM(p.lat, p.lng, c.lat, c.lng) <= PRED_SAME_M));
+      if (same) { same.predicted = k; continue; }
+      const source = c.source === "memory" ? "memory" : c.source === "frequent" || c.source === "rising" ? "frequent" : c.source === "basic" ? "basic" : "guardian";
+      places.push({ name: c.name, lat: c.lat, lng: c.lng, source, evidence: "예상 후보지 (GPS 예상 경로)", predicted: k, distance_m: homeRef ? haversineM(homeRef.lat, homeRef.lng, c.lat, c.lng) : undefined });
+    }
+    renderRank(); drawMarkers();
+    if (homePt) await buildTour(homePt);
   }
   // 장소 이름 → 좌표 (네이버 검색). 종류만 말한 곳은 집 근처 실제 가게로 펼친다. list 안의 항목을 직접 고친다
   async function resolvePlaces(list) {
@@ -374,11 +394,13 @@
   async function buildTour(home) { // home = 출발점 (처음엔 집, "가 봤어요" 뒤에는 방금 확인한 곳)
     const seq = ++tourSeq;
     const from = home.label || "집";
-    const top = ranked.filter((c) => c.kind === "place" && c.lat); // 좌표를 찾은 후보 전부 (반경 밖도 점수가 낮아 뒤로 갈 뿐, 빼지 않는다)
+    const isPred = (c) => predictedFirst && Number.isInteger(c.predicted);
+    // 좌표를 찾은 후보 전부 (반경 밖도 점수가 낮아 뒤로 갈 뿐, 빼지 않는다). GPS 예상 후보지는 그 순위대로 맨 앞 묶음
+    const top = ranked.filter((c) => c.kind === "place" && c.lat).sort((a, b) => (isPred(b) - isPred(a)) || (isPred(a) ? a.predicted - b.predicted : 0));
     if (!top.length) { tourNames = []; tourLegs = new Map(); view?.setRoute(null); crossings = []; renderRank(); drawMarkers(); $("#tour-total").textContent = ""; return; }
     $("#tour-total").textContent = `${from}에서 출발하는 순서를 다시 짜는 중…`;
     const matrix = await walkMatrix([home, ...top]); // 실제 도보 거리표. 없으면 직선거리
-    const order = tourOrderByPriority(home, top, matrix, (c) => c.score); // 점수 높은 묶음부터, 묶음 안에서는 최단
+    const order = tourOrderByPriority(home, top, matrix, (c) => (isPred(c) ? Infinity : c.score)); // (GPS 예상 후보지 묶음 →) 점수 높은 묶음부터, 묶음 안에서는 최단
     tourNames = order.map((c) => c.name);
     const route = await walkRoute([home, ...order]);
     if (seq !== tourSeq) return; // 그 사이 또 "가 봤어요"를 눌렀으면 옛 결과는 버린다

@@ -249,7 +249,8 @@ export function refreshHeadline(box, result, nowMs) {
   return true;
 }
 /** 카드 그리기. box 안을 비우고 다시 채운다. el = common.js 의 el (글은 textContent 로만 들어간다) */
-export function renderCandidates(box, result, { el, nowMs = Date.now(), loading = false, message = "" } = {}) {
+// inRoute = true (요약 화면): 후보를 돌아볼 동선에 넣어 한 줄 번호로 보여 주므로, 이 카드는 따로 번호를 매기지 않는다 (동선은 하나)
+export function renderCandidates(box, result, { el, nowMs = Date.now(), loading = false, message = "", inRoute = false } = {}) {
   box.replaceChildren();
   const card = el("div", { class: "card", id: "cand-card" }, el("h2", { style: "margin:0 0 4px" }, "예상 후보지"));
   box.append(card);
@@ -274,7 +275,7 @@ export function renderCandidates(box, result, { el, nowMs = Date.now(), loading 
       el("span", { class: `badge ${c.reachable ? "ok" : "src"}`, style: "margin-left:0" }, c.reachable ? "걸어서 닿을 수 있음" : "걸어서 닿기엔 멂"));
     const nav = el("a", { class: "small", style: "display:inline-block;min-height:48px;line-height:48px;padding:0 4px", href: `https://map.naver.com/p/directions/-/${c.lng},${c.lat},${encodeURIComponent(c.name)}/-/walk`, target: "_blank", rel: "noopener" }, "길찾기");
     ol.append(el("li", { "data-id": c.id },
-      el("span", { class: "n", style: "background:#7b3fe4;color:#fff;border-radius:8px" }, i + 1),
+      el("span", { class: "n", style: "background:#7b3fe4;color:#fff;border-radius:8px" }, inRoute ? "" : i + 1),
       el("div", {},
         el("div", { class: "nm", style: "font-size:18px;font-weight:800" }, c.name, el("span", { class: "badge src" }, sourceBadge(c.source))),
         chips,
@@ -287,7 +288,8 @@ export function renderCandidates(box, result, { el, nowMs = Date.now(), loading 
     ? (top.some((c) => c.by === "code") ? "순서·이유: AI(코드가 만든 후보 안에서) + 나머지는 코드 계산 순서." : "순서·이유: AI가 코드가 만든 후보 안에서만 골랐어요.")
     : `${result.aiReason === "NO_CONSENT" ? "AI 사용에 동의하지 않으셔서" : "AI를 쓸 수 없어"} 코드 계산(걸어서 닿는지·예상 경로까지 거리) 순서로 보여 드려요.`;
   card.append(el("p", { class: "small muted", id: "cand-how", style: "margin:8px 0 0" }, how),
-    el("p", { class: "small muted", style: "margin:4px 0 0" }, motion.state === "moving_lost"
-      ? "예상일 뿐이에요. 지도의 보라색 점선은 같은 방향·속도로 계속 걸으셨다고 가정한 길, 원은 지금까지 걸어서 닿을 수 있는 범위, 보라색 1·2·3은 위 후보예요."
-      : "예상일 뿐이에요. 지도의 보라색 원은 지금까지 걸어서 닿을 수 있는 범위, 보라색 1·2·3은 위 후보예요."));
+    el("p", { class: "small muted", style: "margin:4px 0 0" }, (motion.state === "moving_lost"
+      ? "예상일 뿐이에요. 지도의 보라색 점선은 같은 방향·속도로 계속 걸으셨다고 가정한 길, 원은 지금까지 걸어서 닿을 수 있는 범위예요. "
+      : "예상일 뿐이에요. 지도의 보라색 원은 지금까지 걸어서 닿을 수 있는 범위예요. ")
+      + (inRoute ? "위 후보는 아래 돌아볼 곳 동선에 함께 넣었어요 (지도의 보라 네모 번호)." : "보라색 1·2·3은 위 후보예요.")));
 }

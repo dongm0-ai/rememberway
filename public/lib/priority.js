@@ -22,6 +22,7 @@ export function rankCandidates(places, intersections, rMax, alreadyChecked = [])
     out.push({
       kind: "place", name: p.name, source: p.source, distance_m: known ? p.distance_m : null, score,
       lat: p.lat, lng: p.lng,
+      predicted: Number.isInteger(p.predicted) ? p.predicted : null,   // 예상 후보지 순위(0부터). 점수에는 쓰지 않고 동선 순서·지도 마커에만 (summary.html)
       reason: `${SOURCE_LABELS[p.source] ?? "보호자가 말한 곳"}${p.evidence ? ` · "${p.evidence}"` : ""}` + (known && p.distance_m > rMax ? " · 반경 밖" : "") + (known ? "" : " · 거리 모름"),
     });
   }

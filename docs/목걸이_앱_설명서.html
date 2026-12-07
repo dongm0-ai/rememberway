@@ -69,6 +69,16 @@ p{margin:0 0 12px}
 .scr .row{display:flex;gap:6px}.scr .row .b{flex:1;font-size:12.5px}
 .scr .card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}
 .scr .stat{background:var(--panel);border-radius:8px;padding:8px;font-size:12.5px;margin-top:6px}
+.scr .bar{display:flex;align-items:center;gap:6px;margin:-4px 0 10px}
+.scr .ic{width:34px;height:34px;border-radius:50%;background:var(--panel);display:grid;place-items:center;flex:none;font-size:16px}
+.scr .pick{flex:1;background:var(--panel);border-radius:999px;padding:6px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.scr .sec{border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:6px 0;font-weight:700;color:var(--muted);font-size:13px}
+.scr .code{font-size:13px;font-weight:900;letter-spacing:0;white-space:nowrap;text-align:center;padding:10px 4px;border-radius:10px;background:var(--blue-soft);color:var(--blue);margin:8px 0 4px}
+.scr .tabs{display:flex;justify-content:space-around;border-top:1px solid var(--line);margin-top:14px;padding-top:8px;font-size:11.5px;color:var(--muted)}
+.sub{font-size:20px;font-weight:900;margin:34px 0 0}
+.sub span{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:0 8px;margin-right:6px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.cases .box p{margin:0}
 .tap{position:relative;outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
 .tap::after{content:attr(data-n);position:absolute;right:-12px;top:-14px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;font-style:normal}
 .cap{text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
@@ -147,37 +157,90 @@ footer{padding:28px max(5vw,16px);color:var(--muted);font-size:14px}
 </header>
 
 <nav class="toc" aria-label="차례">
-  <a href="#code">1. 연결 코드 만들기</a><a href="#install">2. 앱 설치</a><a href="#enter">3. 코드 넣기</a><a href="#pair">4. 목걸이 연결</a><a href="#start">5. 시작</a><a href="#check">6. 잘 됐는지 보기</a><a href="#buzz">7. 소리로 찾기</a><a href="#status">상태 글 뜻</a><a href="#trouble">안 될 때</a><a href="#know">알아 둘 것</a>
+  <a href="#code">1. 연결 코드 가져오기</a><a href="#install">2. 앱 설치</a><a href="#enter">3. 코드 넣기</a><a href="#pair">4. 목걸이 연결</a><a href="#start">5. 시작</a><a href="#check">6. 잘 됐는지 보기</a><a href="#buzz">7. 소리로 찾기</a><a href="#status">상태 글 뜻</a><a href="#trouble">안 될 때</a><a href="#know">알아 둘 것</a>
 </nav>
 
 <main>
 <section class="band part" id="code"><div class="wrap">
   <span class="who g">보호자 휴대폰</span>
-  <h2>1. 연결 코드 만들기</h2>
-  <p class="muted">어르신 폰 앱이 "누구의 어르신"인지 알게 하는 16글자 코드예요. 어르신을 처음 등록한 가족(관리자)의 폰에서 해야 보여요.</p>
+  <h2>1. 연결 코드 가져오기</h2>
+  <p class="muted">연결 코드는 어르신 폰 앱이 "어느 가족의 어르신 폰인지" 알게 하는 16글자예요(예: <code>ABCD-EFGH-IJKL-MNOP</code>). <b>보호자 웹앱의 설정 화면</b>에 있어요. 아래 세 장면을 따라 하세요.</p>
+
+  <p class="sub"><span>1-1</span>웹앱을 열고 오른쪽 위 톱니바퀴 누르기</p>
   <div class="step">
     <ol>
-      <li>보호자 휴대폰에서 리멤버웨이 웹앱(<a href="https://rememberway.vercel.app">rememberway.vercel.app</a>)에 로그인해요.</li>
-      <li>위쪽 <span class="key">어르신: ○○ ▾</span>에서 연결할 어르신을 골라요.</li>
-      <li>오른쪽 위 <span class="key">⚙ 설정</span>을 눌러요.</li>
-      <li><b>어르신 폰 연결 코드</b>에서 동의 문구에 체크해요. "어르신 본인(또는 보호 의무가 있는 가족)의 동의를 받았습니다…"</li>
-      <li>16글자 코드가 보여요. 없으면 <span class="btn">다시 만들기</span>를 눌러 만들어요. 이 코드를 어르신 폰에 넣을 거예요.</li>
+      <li>보호자 휴대폰에서 크롬(또는 삼성 인터넷)을 열고 <a href="https://rememberway.vercel.app"><b>rememberway.vercel.app</b></a>에 들어가요. 홈 화면에 추가해 두셨다면 그 아이콘을 눌러요.</li>
+      <li>로그인 화면이 나오면 가입한 이메일과 비밀번호로 로그인해요. 한 번 로그인하면 다음부터는 바로 열려요.</li>
+      <li>화면 맨 위 가운데 <b>"어르신: ○○ ▾"</b>에 연결할 어르신 호칭이 맞는지 봐요. 다르면 그 칸을 눌러 바꿔요.</li>
+      <li>맨 위 <b>오른쪽 끝의 톱니바퀴</b> 동그라미를 눌러요. 이게 <b>설정</b>이에요. 왼쪽 끝 집 모양은 처음 화면이에요.</li>
+    </ol>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="bar">
+          <span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span>
+          <span class="pick tap" data-n="3">어르신: 어머니 ▾</span>
+          <span class="ic tap" data-n="4" style="border-radius:50%"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+        </div>
+        <div class="ttl" style="font-size:17px">어르신이 안 보이시나요?</div>
+        <div class="card" style="background:var(--red-soft)">치매 어르신은 즉시 신고 대상입니다. 먼저 112에 전화하세요.<div class="b red">112 전화하기</div></div>
+        <div class="b pri">지금 실종됐어요</div>
+        <div class="tabs"><span>실시간 위치</span><span>실종자 찾기</span><span>추억의 장소</span></div>
+      </div></div>
+      <p class="cap">보호자 웹앱 처음 화면 — 톱니바퀴는 오른쪽 위</p>
+    </div>
+  </div>
+
+  <p class="sub"><span>1-2</span>설정 화면을 아래로 내려 "어르신 폰 연결 코드" 찾기</p>
+  <div class="step">
+    <ol>
+      <li>설정 화면은 칸이 여러 개예요. 위에서부터 <b>가족 초대 → 가족 목록 → 어르신 폰 연결 코드</b> 순서라, <b>화면을 위로 밀어 세 번째 칸</b>까지 내려가요.</li>
+      <li>"어르신 폰 연결 코드" 칸에 동의 문구와 네모 칸(체크박스)이 있어요.</li>
+      <li>네모 칸을 눌러 체크해요. 문구는 "어르신 본인(또는 보호 의무가 있는 가족)의 동의를 받았습니다. 위치는 찾기 위해서만 보고, 찾은 뒤에는 기록을 지웁니다."예요.</li>
+    </ol>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="ttl">설정</div>
+        <div class="sec">가족 초대 · 초대 QR 만들기</div>
+        <div class="sec">가족 목록</div>
+        <div class="s" style="text-align:center">▼ 아래로 내리기</div>
+        <div class="h">어르신 폰 연결 코드</div>
+        <div class="s">목걸이 위치는 어르신 휴대폰의 위치 앱을 거쳐 와요. 이 코드를 어르신 폰 앱에 넣어 주세요.</div>
+        <div class="card tap" data-n="3"><span style="display:inline-block;width:14px;height:14px;border:2px solid var(--muted);border-radius:3px;vertical-align:-2px"></span> 어르신 본인(또는 보호 의무가 있는 가족)의 동의를 받았습니다. 위치는 찾기 위해서만 보고…</div>
+        <div class="s">동의에 표시하면 연결 코드를 보여 드려요.</div>
+      </div></div>
+      <p class="cap">체크하기 전 — 코드는 아직 안 보여요</p>
+    </div>
+  </div>
+
+  <p class="sub"><span>1-3</span>체크하면 나오는 16글자를 그대로 옮겨 적기</p>
+  <div class="step">
+    <ol>
+      <li>체크하면 같은 자리에 <b>파란 글씨로 큰 코드</b>가 나와요. 예: <code>ABCD-EFGH-IJKL-MNOP</code>. 아래에 "○월 ○일에 만든 코드"가 함께 보여요.</li>
+      <li>복사 버튼은 없어요. <b>이 화면을 켜 둔 채 어르신 폰 옆에 두고</b>, 3단계에서 보면서 한 글자씩 넣으면 돼요. 영어 대문자와 숫자만 있고, 하이픈(-)은 안 넣어도 돼요.</li>
+      <li><b>그 아래 버튼은 누르지 마세요.</b> <span class="key">다시 만들기</span>는 코드를 새로 바꾸는 버튼이에요. 처음 한 번, 또는 코드가 없을 때만 써요(아래 "코드가 안 보일 때").</li>
     </ol>
     <div>
       <div class="phone"><div class="scr">
         <div class="ttl">설정</div>
         <div class="h">어르신 폰 연결 코드</div>
         <div class="s">목걸이 위치는 어르신 휴대폰의 위치 앱을 거쳐 와요. 이 코드를 어르신 폰 앱에 넣어 주세요.</div>
-        <div class="card tap" data-n="4"><span style="font-size:15px">☑</span> 어르신 본인(또는 보호 의무가 있는 가족)의 동의를 받았습니다…</div>
-        <div class="card" style="text-align:center;font-size:17px;font-weight:900;letter-spacing:1px">ABCD-EFGH-IJKL-MNOP</div>
-        <div class="s" style="text-align:center">↑ 연결 코드 (예시)</div>
-        <div class="b tap" data-n="5">다시 만들기</div>
-        <div class="s">아직 등록된 위치 단말이 없어요. 어르신 폰 앱에 이 코드를 넣고 목걸이를 연동하면 여기에 나타나요.</div>
+        <div class="code tap" data-n="1">ABCD-EFGH-IJKL-MNOP</div>
+        <div class="s">12월 7일에 만든 코드</div>
+        <div class="b">다시 만들기</div>
+        <div class="s">새로 만들면 지금 코드는 더 이상 쓸 수 없어요. 어르신 폰 앱에 새 코드를 다시 넣어야 해요.</div>
+        <div class="s" style="margin-top:6px">아직 등록된 위치 단말이 없어요. 어르신 폰 앱에 이 코드를 넣고 목걸이를 연동하면 여기에 나타나요.</div>
       </div></div>
-      <p class="cap">보호자 웹앱 ⚙ 설정 화면</p>
+      <p class="cap">체크한 뒤 — 이 코드를 어르신 폰에 넣어요 (코드는 예시)</p>
     </div>
   </div>
-  <div class="note warn"><b>주의:</b> <span class="btn" style="background:var(--red)">다시 만들기</span>를 누르면 예전 코드는 바로 끊겨요. 이미 어르신 폰에 코드를 넣었다면, 새 코드를 다시 넣어야 해요. 코드는 만든 폰에만 보이니 다른 폰에서 찾지 마세요.</div>
+
+  <h3 style="margin-top:34px">코드가 안 보일 때</h3>
+  <div class="cases">
+    <div class="box"><h3>"이 폰에는 연결 코드가 없어요" + [다시 만들기] 버튼</h3><p>처음이라 아직 코드가 없거나, 다른 폰에서 만들었어요. 처음이면 <span class="btn">다시 만들기</span> → 확인 창 "연결 코드를 새로 만들까요?"에서 <span class="btn">새로 만들기</span>를 누르면 코드가 생겨요. 다른 폰에서 만들었다면 그 폰에서 1-3을 하세요.</p></div>
+    <div class="box"><h3>"이 폰에는 연결 코드가 없어요" + 버튼 없음</h3><p>이 계정은 초대받은 가족이에요. 코드는 <b>어르신을 처음 등록한 가족(관리자)의 폰</b>에서만 보여요. 관리자에게 1-1~1-3을 부탁하세요.</p></div>
+    <div class="box"><h3>체크했는데 그대로예요</h3><p>위쪽 "어르신: ○○"이 맞는 어르신인지 보고, 화면을 새로고침한 뒤 다시 체크하세요. 설정 화면에 들어올 때마다 체크를 다시 해야 코드가 보여요.</p></div>
+  </div>
+  <div class="note warn"><b>[다시 만들기]를 누르면</b> 예전 코드는 그 자리에서 끊겨요. 이미 어르신 폰에 넣어 둔 코드가 있었다면, 어르신 폰 앱에 "가족이 연결을 끊었어요…"가 뜨고 새 코드를 다시 넣어야 해요. 코드는 비밀번호처럼 가족끼리만 보세요.</div>
 </div></section>
 
 <section class="band part" id="install"><div class="wrap">

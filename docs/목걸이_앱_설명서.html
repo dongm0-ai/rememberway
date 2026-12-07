@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>목걸이·앱 사용 설명서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 가족이 상자에서 꺼내 읽는 차분한 기기 설명서. 짧은 문장, 큰 글씨, 존댓말.
+   IDEA: 휴대폰과 함께 들어 있는 접이식 "빠른 시작 안내서" — 번호 단계, 화면 그림, 누를 곳에 동그라미.
+   PICTURE: 맨 위 연결 그림(목걸이 → 어르신 폰 → 서버 → 보호자 폰), 단계마다 실제 문구를 옮긴 휴대폰 화면.
+   COLOUR and TYPE: 흰 바탕, 짙은 남색 글자, 앱의 파란색 하나를 강조로, 112와 주의는 빨강. Noto Sans KR 네 크기.
+   LAYOUT: 단계마다 왼쪽 설명·오른쪽 화면, 600px 아래에서는 설명 → 화면 순으로 쌓임. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1720);--panel:light-dark(#f2f5fa,#16212d);--line:light-dark(#d9e0ea,#2a3746);
+  --ink:light-dark(#16202a,#e8eef5);--muted:light-dark(#5b6878,#9fb0c2);
+  --blue:light-dark(#2f6fe4,#6c9bff);--blue-soft:light-dark(#e6eefc,#1b2c4a);
+  --red:light-dark(#d92d20,#ff6b5f);--red-soft:light-dark(#fdeceb,#3a1c1a);
+  --ok:light-dark(#127a3e,#4cc97f);--ok-soft:light-dark(#e3f4ea,#15301f);
+  --phone:light-dark(#1b2430,#05090e);--screen:light-dark(#ffffff,#1a2431)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0 0 12px;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.2;margin:0 0 6px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:19px;color:var(--muted);max-width:62ch}
+.muted{color:var(--muted)}.small{font-size:14px}
+.hero{background:var(--panel);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.flow{width:100%;height:auto;display:block}
+.flow text{font-family:"Noto Sans KR",sans-serif;fill:var(--ink)}
+.need{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.need li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.need b{display:block;font-size:16px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.toc a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--blue);color:var(--blue)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+.part{border-bottom:1px solid var(--line)}
+.who{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.who.g{background:var(--blue-soft);color:var(--blue)}.who.e{background:var(--ok-soft);color:var(--ok)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,4vw,44px);align-items:start;margin-top:26px}
+.step ol{padding-left:0;margin:0;list-style:none;counter-reset:s}
+.step ol>li{counter-increment:s;position:relative;padding:0 0 14px 46px}
+.step ol>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:grid;place-items:center;font-size:16px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:0 8px;font-weight:700;font-size:.92em;white-space:nowrap}
+.key{display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:0 7px;font-weight:700;font-size:.92em;white-space:nowrap}
+.note{border-radius:12px;padding:12px 14px;margin:14px 0;font-size:16px}
+.note.warn{background:var(--red-soft);border:1px solid color-mix(in srgb,var(--red) 35%,transparent)}
+.note.tip{background:var(--blue-soft)}
+.note.ok{background:var(--ok-soft)}
+/* 휴대폰 그림 */
+.phone{width:280px;max-width:100%;margin:0 auto;background:var(--phone);border-radius:34px;padding:14px 10px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.scr{background:var(--screen);border-radius:24px;padding:16px 14px 18px;min-height:360px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.scr .ttl{font-size:19px;font-weight:900;margin-bottom:4px}
+.scr .h{font-weight:700;font-size:15px;margin:10px 0 2px}
+.scr .s{color:var(--muted);font-size:12.5px}
+.scr .in{border-bottom:2px solid var(--muted);text-align:center;font-size:17px;letter-spacing:1px;padding:6px 0;margin:4px 0;color:var(--muted)}
+.scr .b{background:light-dark(#e4e7ec,#2a3746);border-radius:6px;text-align:center;padding:8px;margin:6px 0;font-weight:700}
+.scr .b.pri{background:var(--blue);color:#fff}
+.scr .b.red{background:var(--red);color:#fff}
+.scr .row{display:flex;gap:6px}.scr .row .b{flex:1;font-size:12.5px}
+.scr .card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}
+.scr .stat{background:var(--panel);border-radius:8px;padding:8px;font-size:12.5px;margin-top:6px}
+.tap{position:relative;outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
+.tap::after{content:attr(data-n);position:absolute;right:-12px;top:-14px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;font-style:normal}
+.cap{text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:700}
+td:first-child{font-weight:700;white-space:normal}
+code{background:var(--panel);border-radius:5px;padding:1px 5px;font-size:.92em;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px}
+.box h3{margin-top:0}
+footer{padding:28px max(5vw,16px);color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:760px){.hero-grid,.step{grid-template-columns:minmax(0,1fr)}.phone{width:260px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:700;color:var(--muted)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="band hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>목걸이·어르신 폰 앱 사용 설명서</h1>
+      <p class="lead">어르신 목걸이의 GPS 위치를 보호자가 보고, 멀리서 목걸이 소리를 울려 찾을 수 있게 처음 한 번 설정하는 방법입니다. 순서대로 따라 하면 20분쯤 걸려요.</p>
+    </div>
+    <svg class="flow" viewBox="0 0 520 330" role="img" aria-label="목걸이가 블루투스로 어르신 휴대폰 앱에 위치를 보내고, 앱이 인터넷으로 서버에 올리면 보호자 휴대폰에서 봅니다. 소리 울리기는 거꾸로 전달됩니다.">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fe4"/></marker>
+        <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d92d20"/></marker>
+      </defs>
+      <!-- 목걸이 -->
+      <g transform="translate(18,84)">
+        <path d="M30 0 C 0 30, 0 70, 46 92 C 92 70, 92 30, 62 0" fill="none" stroke="#8a97a8" stroke-width="3"/>
+        <circle cx="46" cy="112" r="30" fill="#2f6fe4"/><circle cx="46" cy="112" r="30" fill="none" stroke="#fff" stroke-width="3"/>
+        <circle cx="38" cy="104" r="7" fill="#fff" opacity=".55"/>
+        <text x="46" y="170" text-anchor="middle" font-size="15" font-weight="700">목걸이</text>
+        <text x="46" y="188" text-anchor="middle" font-size="12" fill="#5b6878" style="fill:var(--muted)">GPS·부저</text>
+      </g>
+      <!-- 어르신 폰 -->
+      <g transform="translate(160,60)">
+        <rect x="0" y="0" width="74" height="138" rx="12" fill="#1b2430"/><rect x="6" y="10" width="62" height="114" rx="6" fill="#e6eefc"/>
+        <rect x="14" y="24" width="46" height="8" rx="3" fill="#2f6fe4"/><rect x="14" y="40" width="40" height="6" rx="3" fill="#8a97a8"/><rect x="14" y="52" width="46" height="18" rx="4" fill="#2f6fe4"/>
+        <text x="37" y="162" text-anchor="middle" font-size="15" font-weight="700">어르신 폰</text>
+        <text x="37" y="180" text-anchor="middle" font-size="12" style="fill:var(--muted)">위치 앱</text>
+      </g>
+      <!-- 서버 -->
+      <g transform="translate(290,78)">
+        <rect x="0" y="0" width="70" height="26" rx="6" fill="#5b6878"/><rect x="0" y="32" width="70" height="26" rx="6" fill="#5b6878"/><rect x="0" y="64" width="70" height="26" rx="6" fill="#5b6878"/>
+        <circle cx="56" cy="13" r="4" fill="#4cc97f"/><circle cx="56" cy="45" r="4" fill="#4cc97f"/><circle cx="56" cy="77" r="4" fill="#4cc97f"/>
+        <text x="35" y="144" text-anchor="middle" font-size="15" font-weight="700">서버</text>
+      </g>
+      <!-- 보호자 폰 -->
+      <g transform="translate(420,60)">
+        <rect x="0" y="0" width="74" height="138" rx="12" fill="#1b2430"/><rect x="6" y="10" width="62" height="114" rx="6" fill="#fff"/>
+        <path d="M12 30 L30 50 L44 38 L62 64" stroke="#8a97a8" stroke-width="2" fill="none"/><circle cx="44" cy="38" r="6" fill="#d92d20"/>
+        <rect x="12" y="92" width="50" height="16" rx="4" fill="#2f6fe4"/>
+        <text x="37" y="162" text-anchor="middle" font-size="15" font-weight="700">보호자 폰</text>
+        <text x="37" y="180" text-anchor="middle" font-size="12" style="fill:var(--muted)">웹앱</text>
+      </g>
+      <!-- 위치 화살표 -->
+      <path d="M100 150 L152 128" stroke="#2f6fe4" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+      <path d="M240 120 L284 112" stroke="#2f6fe4" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+      <path d="M366 112 L414 120" stroke="#2f6fe4" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+      <text x="126" y="120" text-anchor="middle" font-size="12" fill="#2f6fe4">블루투스</text>
+      <text x="262" y="104" text-anchor="middle" font-size="12" fill="#2f6fe4">인터넷</text>
+      <text x="260" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="#2f6fe4">위치 → 보호자</text>
+      <!-- 소리 화살표 -->
+      <path d="M440 238 Q 270 300 104 214" stroke="#d92d20" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ar2)" fill="none"/>
+      <text x="260" y="316" text-anchor="middle" font-size="15" font-weight="700" fill="#d92d20">소리 울리기 → 목걸이</text>
+    </svg>
+    <ul class="need">
+      <li><b>보호자 휴대폰</b>리멤버웨이 웹앱에 로그인, 어르신 등록까지 된 상태</li>
+      <li><b>어르신 휴대폰</b>안드로이드 8 이상, 블루투스·인터넷 되는 폰 (아이폰 안 됨)</li>
+      <li><b>목걸이</b>충전된 상태, 이름이 <code>GPS-TRACKER-</code>로 시작</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="toc" aria-label="차례">
+  <a href="#code">1. 연결 코드 만들기</a><a href="#install">2. 앱 설치</a><a href="#enter">3. 코드 넣기</a><a href="#pair">4. 목걸이 연결</a><a href="#start">5. 시작</a><a href="#check">6. 잘 됐는지 보기</a><a href="#buzz">7. 소리로 찾기</a><a href="#status">상태 글 뜻</a><a href="#trouble">안 될 때</a><a href="#know">알아 둘 것</a>
+</nav>
+
+<main>
+<section class="band part" id="code"><div class="wrap">
+  <span class="who g">보호자 휴대폰</span>
+  <h2>1. 연결 코드 만들기</h2>
+  <p class="muted">어르신 폰 앱이 "누구의 어르신"인지 알게 하는 16글자 코드예요. 어르신을 처음 등록한 가족(관리자)의 폰에서 해야 보여요.</p>
+  <div class="step">
+    <ol>
+      <li>보호자 휴대폰에서 리멤버웨이 웹앱(<a href="https://rememberway.vercel.app">rememberway.vercel.app</a>)에 로그인해요.</li>
+      <li>위쪽 <span class="key">어르신: ○○ ▾</span>에서 연결할 어르신을 골라요.</li>
+      <li>오른쪽 위 <span class="key">⚙ 설정</span>을 눌러요.</li>
+      <li><b>어르신 폰 연결 코드</b>에서 동의 문구에 체크해요. "어르신 본인(또는 보호 의무가 있는 가족)의 동의를 받았습니다…"</li>
+      <li>16글자 코드가 보여요. 없으면 <span class="btn">다시 만들기</span>를 눌러 만들어요. 이 코드를 어르신 폰에 넣을 거예요.</li>
+    </ol>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="ttl">설정</div>
+        <div class="h">어르신 폰 연결 코드</div>
+        <div class="s">목걸이 위치는 어르신 휴대폰의 위치 앱을 거쳐 와요. 이 코드를 어르신 폰 앱에 넣어 주세요.</div>
+        <div class="card tap" data-n="4"><span style="font-size:15px">☑</span> 어르신 본인(또는 보호 의무가 있는 가족)의 동의를 받았습니다…</div>
+        <div class="card" style="text-align:center;font-size:17px;font-weight:900;letter-spacing:1px">ABCD-EFGH-IJKL-MNOP</div>
+        <div class="s" style="text-align:center">↑ 연결 코드 (예시)</div>
+        <div class="b tap" data-n="5">다시 만들기</div>
+        <div class="s">아직 등록된 위치 단말이 없어요. 어르신 폰 앱에 이 코드를 넣고 목걸이를 연동하면 여기에 나타나요.</div>
+      </div></div>
+      <p class="cap">보호자 웹앱 ⚙ 설정 화면</p>
+    </div>
+  </div>
+  <div class="note warn"><b>주의:</b> <span class="btn" style="background:var(--red)">다시 만들기</span>를 누르면 예전 코드는 바로 끊겨요. 이미 어르신 폰에 코드를 넣었다면, 새 코드를 다시 넣어야 해요. 코드는 만든 폰에만 보이니 다른 폰에서 찾지 마세요.</div>
+</div></section>
+
+<section class="band part" id="install"><div class="wrap">
+  <span class="who e">어르신 휴대폰</span>
+  <h2>2. 어르신 폰에 앱 설치하기</h2>
+  <p class="muted">앱 이름은 <b>리멤버웨이 위치</b>예요. 플레이스토어에는 없고, GitHub에서 설치 파일(APK)을 받아요.</p>
+  <div class="step">
+    <ol>
+      <li>어르신 폰의 크롬에서 아래 주소를 열어요.<br><a href="https://github.com/dongm0-ai/rememberway/releases/tag/tracker-apk">github.com/dongm0-ai/rememberway/releases/tag/tracker-apk</a></li>
+      <li><b>Assets</b> 아래 <code>RememberWay-location.apk</code>(약 850KB)를 눌러 받아요.<br><span class="small muted">바로 받기: <a href="https://github.com/dongm0-ai/rememberway/releases/download/tracker-apk/RememberWay-location.apk">RememberWay-location.apk</a></span></li>
+      <li>다 받으면 알림이나 <b>내 파일 → 다운로드</b>에서 그 파일을 눌러요.</li>
+      <li>"출처를 알 수 없는 앱" 안내가 나오면 <span class="key">설정</span> → <b>이 출처 허용</b>을 켜고 돌아와요.</li>
+      <li><span class="btn">설치</span>를 누르고, 끝나면 <span class="btn">열기</span>를 눌러요.</li>
+    </ol>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="ttl" style="font-size:16px">Release tracker-apk</div>
+        <div class="s">목걸이(블루투스) → 이 휴대폰 → 서버 → 보호자 웹앱 /track. 시제품(디버그 빌드)입니다.</div>
+        <div class="h">▼ Assets</div>
+        <div class="card tap" data-n="2" style="color:var(--blue);font-weight:700">RememberWay-location.apk <span class="s">845 KB</span></div>
+        <div class="card s">Source code (zip)</div>
+        <div class="h" style="margin-top:22px">설치하시겠습니까?</div>
+        <div class="s">리멤버웨이 위치</div>
+        <div class="row"><div class="b">취소</div><div class="b pri tap" data-n="5">설치</div></div>
+      </div></div>
+      <p class="cap">GitHub 릴리스 → 설치 확인 창</p>
+    </div>
+  </div>
+  <div class="note tip"><b>이미 옛 앱이 깔려 있다면:</b> 앱 위에 그대로 업데이트돼요(11월 21일 판부터 서명 키 고정). "앱이 설치되지 않았습니다"가 나오면 옛 <b>리멤버웨이 위치</b>를 지우고 다시 설치하세요. 그러면 연결 코드와 목걸이를 다시 넣어야 해요.</div>
+  <details class="small"><summary><b>PC에서 USB로 설치하기 (개발용)</b></summary>
+    <p style="margin-top:10px">폰에서 <b>개발자 옵션 → USB 디버깅</b>을 켜고 PC에 연결한 뒤, 구글 platform-tools의 adb로 설치해요. 폰에 "USB 디버깅을 허용하시겠습니까?"가 나오면 <b>허용</b>.</p>
+    <pre><code>adb devices
+adb install -r RememberWay-location.apk</code></pre>
+  </details>
+</div></section>
+
+<section class="band part" id="enter"><div class="wrap">
+  <span class="who e">어르신 휴대폰</span>
+  <h2>3. 앱에 연결 코드 넣기</h2>
+  <div class="step">
+    <ol>
+      <li>앱 <b>리멤버웨이 위치</b>를 열어요. 화면은 한 장뿐이고, 위에서부터 ①, ②, [시작] 순서예요.</li>
+      <li><b>① 보호자 연결 코드</b> 칸을 눌러 1단계의 16글자를 넣어요. 하이픈(-)은 넣어도, 안 넣어도 돼요. 영어는 자동으로 대문자가 돼요.</li>
+      <li>틀리면 [시작]을 누를 때 "연결 코드 16글자를 확인해 주세요"가 나와요.</li>
+    </ol>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="ttl">리멤버웨이 위치</div>
+        <div class="s">목걸이의 GPS 위치를 이 휴대폰이 받아 보호자에게 보냅니다. 이 휴대폰을 가지고 다니시고, 앱을 끄지 마세요.</div>
+        <div class="h">① 보호자 연결 코드</div>
+        <div class="s">보호자 휴대폰의 리멤버웨이 → 설정 → 어르신 폰 연결 코드</div>
+        <div class="in tap" data-n="2">ABCD-EFGH-IJKL-MNOP</div>
+        <div class="h">② 목걸이</div>
+        <div class="s">아직 고른 목걸이가 없어요. 목걸이를 켜고 [목걸이 찾기]를 눌러 주세요.</div>
+        <div class="b">목걸이 찾기</div>
+        <div class="b">시작</div>
+      </div></div>
+      <p class="cap">앱 첫 화면</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band part" id="pair"><div class="wrap">
+  <span class="who e">어르신 휴대폰 + 목걸이</span>
+  <h2>4. 목걸이 찾아서 고르기 (블루투스 연결)</h2>
+  <p class="muted">블루투스 설정 화면에서 짝을 맺지 않아요. <b>앱 안에서</b> 찾고 골라요.</p>
+  <div class="step">
+    <ol>
+      <li>목걸이를 켜고 어르신 폰 가까이(1~2m) 두어요.</li>
+      <li><b>② 목걸이</b> 아래 <span class="btn">목걸이 찾기</span>를 눌러요.</li>
+      <li>처음이면 권한 창이 떠요. <b>근처 기기</b>(주변 기기 찾기·연결)를 <b>허용</b>, 블루투스가 꺼져 있으면 <b>켜기</b>를 눌러요.</li>
+      <li>"주변 목걸이를 찾는 중… (8초)" 뒤에 목록이 나와요. <code>GPS-TRACKER-</code>로 시작하는 이름을 눌러요. 가까운 것이 위에 있어요.</li>
+      <li>"연동한 목걸이: GPS-TRACKER-…"와 "목걸이를 골랐어요. [시작]을 눌러 주세요."가 보이면 끝이에요.</li>
+    </ol>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="h">② 목걸이</div>
+        <div class="b tap" data-n="2">목걸이 찾기</div>
+        <div class="s">쓸 목걸이를 눌러 주세요 (가까운 것이 위)</div>
+        <div class="b tap" data-n="4" style="font-weight:500;text-align:left">GPS-TRACKER-001 · 3:4F · 신호 -58</div>
+        <div class="b" style="font-weight:500;text-align:left">GPS-TRACKER-002 · A1:9C · 신호 -81</div>
+        <div class="stat">▶ 목걸이를 골랐어요. [시작]을 눌러 주세요.</div>
+      </div></div>
+      <p class="cap">목걸이 찾기 → 목록에서 고르기</p>
+    </div>
+  </div>
+  <div class="note tip">이름이 같은 목걸이가 여러 개면 이름 뒤 <b>주소 끝 글자</b>로 구분해요. 목걸이 뒷면이나 상자에 적어 두면 좋아요. "이 휴대폰과 연결돼 있음"이라고 나오는 것도 고를 수 있어요.</div>
+</div></section>
+
+<section class="band part" id="start"><div class="wrap">
+  <span class="who e">어르신 휴대폰</span>
+  <h2>5. [시작] 누르고 켜 두기</h2>
+  <div class="step">
+    <ol>
+      <li>동의 문구 아래 <span class="btn">시작</span>을 눌러요.</li>
+      <li><b>알림</b> 권한을 물으면 <b>허용</b>해요. 알림줄에 "리멤버웨이 위치"가 계속 떠 있어야 해요.</li>
+      <li>상태가 "목걸이 연결됨 · 위치 보내는 중"이 되면 성공이에요. 실내라면 "GPS 위치를 기다리는 중 (밖이나 창가)"이 먼저 나와요.</li>
+      <li><b>배터리 절전에서 빼기</b>(삼성): 설정 → 애플리케이션 → 리멤버웨이 위치 → 배터리 → <b>제한 없음</b>. 그래야 화면이 꺼져도 멈추지 않아요.</li>
+    </ol>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="s">위치는 보호자가 어르신을 찾을 때만 쓰며, 동의한 경우에만 사용합니다…</div>
+        <div class="b pri tap" data-n="1">시작</div>
+        <div class="b">멈추기</div>
+        <div class="stat">상태: 목걸이 연결됨 · 위치 보내는 중<br>마지막 위치: 지금 위치 36.31059, 127.43698<br>보호자에게 보내기: 보냈어요 · 대기 0개<br>목걸이 소리: 없음</div>
+        <div class="s" style="margin-top:8px">목걸이 소리 시험 (이 휴대폰에서 목걸이로 바로)</div>
+        <div class="row"><div class="b">소리 시험</div><div class="b">소리 멈추기</div></div>
+      </div></div>
+      <p class="cap">시작 뒤 상태 (좌표는 예시)</p>
+    </div>
+  </div>
+  <div class="note ok"><b>소리 시험:</b> 같은 화면 아래 <span class="key">소리 시험</span>을 누르면 이 폰에서 목걸이로 바로 소리를 보내요. 목걸이에서 소리가 나면 블루투스 연결이 잘 된 거예요. <span class="key">소리 멈추기</span>로 멈춰요.</div>
+</div></section>
+
+<section class="band part" id="check"><div class="wrap">
+  <span class="who g">보호자 휴대폰</span>
+  <h2>6. 잘 연결됐는지 보기</h2>
+  <div class="cols">
+    <div class="box"><h3>⚙ 설정</h3><p>어르신 폰 연결 코드 아래에 <b>"등록된 위치 단말: GPS-TRACKER-… · 마지막 소식 ○월 ○일 ○○:○○"</b>이 보이면 연결된 거예요.</p></div>
+    <div class="box"><h3>실시간 위치 탭</h3><p>아래 탭의 <b>실시간 위치</b>에 지도와 빨간 점, "GPS 측정 오후 ○○:○○ (○분 전)"이 나와요. 목걸이가 실내에 있으면 위치가 늦게 올 수 있어요.</p></div>
+    <div class="box"><h3>목걸이 찾기 화면</h3><p>실시간 위치 → <b>목걸이 소리로 찾기</b>의 "위치 단말" 칸에 "… · 휴대폰과 연결됨"이 보여요.</p></div>
+  </div>
+</div></section>
+
+<section class="band part" id="buzz"><div class="wrap">
+  <span class="who g">보호자 휴대폰</span>
+  <h2>7. 멀리서 목걸이 소리 울리기</h2>
+  <div class="step">
+    <ol>
+      <li>실시간 위치 탭 → <b>목걸이 소리로 찾기</b>로 들어가요.</li>
+      <li><span class="btn">소리 울리기 (20초)</span>를 눌러요.</li>
+      <li>글이 "보내는 중…" → "어르신 휴대폰이 가져가기를 기다리고 있어요" → <b>"목걸이가 받았어요"</b>로 바뀌어요. 누른 뒤 소리가 나기까지 <b>10초쯤</b> 걸릴 수 있어요.</li>
+      <li>소리 나는 쪽으로 가서 찾았으면 <span class="key">소리 멈추기</span>를 눌러요. 안 눌러도 20초 뒤 저절로 멈춰요.</li>
+    </ol>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="ttl">목걸이 찾기</div>
+        <div class="card" style="background:var(--red-soft)">실종이면 먼저 112에 전화하세요.<div class="b red">112 전화하기</div></div>
+        <div class="s">위치 단말: GPS-TRACKER-001 · 휴대폰과 연결됨</div>
+        <div class="b pri tap" data-n="2">소리 울리기 (20초)</div>
+        <div class="b">소리 멈추기</div>
+        <div class="stat">울리는 중(20초) — 소리 나는 쪽으로 가 보세요. 찾으면 '소리 멈추기'를 눌러 주세요.</div>
+      </div></div>
+      <p class="cap">보호자 웹앱 → 목걸이 찾기</p>
+    </div>
+  </div>
+  <div class="note tip"><b>가까이 있을 때(인터넷 없이):</b> 같은 화면의 "직접 연결"을 펼쳐 <span class="key">목걸이 신호 찾기</span> → 목록에서 <code>GPS-TRACKER-</code>로 시작하는 이름 → <span class="key">소리 울리기 (20초)</span>. 안드로이드 크롬에서만 되고, 이때는 어르신 폰을 거치지 않아요.</div>
+  <div class="note warn"><b>먼저 112.</b> 어르신이 안 보이시면 소리로 찾기보다 112 신고가 먼저예요. 소리 요청은 60초 안에 어르신 폰에 닿지 않으면 버려져요. 한참 뒤에 갑자기 울리지 않게 하려는 거예요.</div>
+</div></section>
+
+<section class="band part" id="status"><div class="wrap">
+  <h2>어르신 폰 앱의 상태 글 뜻</h2>
+  <table class="stack">
+    <thead><tr><th>앱에 보이는 글</th><th>뜻</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td>목걸이 연결됨 · 위치 보내는 중</td><td>정상이에요.</td><td>그대로 두세요.</td></tr>
+      <tr><td>목걸이 연결됨 · GPS 위치를 기다리는 중 (밖이나 창가)</td><td>목걸이가 GPS를 아직 못 잡았어요. 실내면 흔해요.</td><td>밖이나 창가로. 처음엔 몇 분 걸릴 수 있어요.</td></tr>
+      <tr><td>목걸이를 찾는 중 / 목걸이와 연결하는 중</td><td>목걸이를 다시 잡으려는 중이에요.</td><td>목걸이를 가까이, 전원 확인.</td></tr>
+      <tr><td>목걸이가 근처에 없어요 · ○초 뒤 다시 찾아요</td><td>목걸이가 멀거나 꺼졌어요. 앱이 알아서 다시 찾아요.</td><td>목걸이를 켜고 가까이.</td></tr>
+      <tr><td>블루투스를 켜 주세요</td><td>폰 블루투스가 꺼져 있어요.</td><td>빠른 설정에서 블루투스 켜기.</td></tr>
+      <tr><td>인터넷 연결을 기다리는 중 · 대기 ○개</td><td>위치를 폰에 모아 두는 중이에요. 연결되면 한꺼번에 보내요.</td><td>와이파이·데이터 확인.</td></tr>
+      <tr><td>목걸이를 다시 골라 주세요</td><td>고른 목걸이 정보가 맞지 않아요.</td><td>[목걸이 찾기]로 다시 고르기.</td></tr>
+      <tr><td>가족이 연결을 끊었어요. 보호자에게 새 연결 코드를…</td><td>보호자가 코드를 [다시 만들기] 했어요.</td><td>새 코드를 ①에 넣고 [시작].</td></tr>
+      <tr><td>멈춤</td><td>[멈추기]를 눌렀거나 앱이 꺼졌어요.</td><td>[시작] 다시 누르기.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band part" id="trouble"><div class="wrap">
+  <h2>안 될 때</h2>
+  <table class="stack">
+    <thead><tr><th>증상</th><th>확인할 것</th></tr></thead>
+    <tbody>
+      <tr><td>[목걸이 찾기]에 아무것도 안 나와요</td><td>목걸이 전원·충전, 1~2m 안인지. 다른 폰이나 다른 앱이 목걸이에 연결돼 있으면 그쪽을 끊어야 보여요. 블루투스와 "근처 기기" 권한이 켜져 있는지도 확인하세요.</td></tr>
+      <tr><td>"블루투스 권한이 필요해요"</td><td>폰 설정 → 애플리케이션 → 리멤버웨이 위치 → 권한 → <b>근처 기기</b> 허용.</td></tr>
+      <tr><td>보호자 설정에 "아직 등록된 위치 단말이 없어요"</td><td>어르신 폰 앱에서 코드 → 목걸이 고르기 → [시작]까지 했는지. 그리고 어르신 폰이 인터넷에 연결돼 있는지.</td></tr>
+      <tr><td>보호자 화면: "어르신 휴대폰에 닿지 못했어요" (60초 뒤)</td><td>어르신 폰이 꺼졌거나 인터넷이 끊겼거나 앱이 멈췄어요. 앱을 열어 [시작]을 다시 누르세요.</td></tr>
+      <tr><td>보호자 화면: "목걸이에 전달하지 못했어요"</td><td>어르신 폰과 목걸이가 멀거나 목걸이가 꺼져 있어요.</td></tr>
+      <tr><td>"목걸이가 받았어요"인데 소리가 안 나요</td><td>서버·앱은 정상이에요. 목걸이 부저나 전원(배터리)을 확인하세요. 화면은 목걸이가 요청을 받았다는 것까지만 알아요.</td></tr>
+      <tr><td>연결 코드가 안 보여요</td><td>어르신을 처음 등록한 폰·브라우저에서만 보여요. 동의 체크도 해야 보여요. 안 되면 관리자가 [다시 만들기] 후 어르신 폰에 새로 넣기.</td></tr>
+      <tr><td>화면이 꺼지면 위치가 끊겨요</td><td>배터리 → <b>제한 없음</b>(5단계 4번). 알림줄의 "리멤버웨이 위치" 알림을 지우지 마세요.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band part" id="know"><div class="wrap">
+  <h2>알아 둘 것</h2>
+  <div class="cols">
+    <div class="box"><h3>폰이 꼭 사이에 있어요</h3><p>목걸이에는 통신 기능이 없어요. 어르신이 폰을 가지고 계시고, 목걸이와 가깝고, 앱이 켜져 있고, 폰이 인터넷에 연결돼 있을 때만 위치가 오고 소리가 울려요.</p></div>
+    <div class="box"><h3>서버에 남는 것</h3><p>위치 기록은 연결 코드의 해시·좌표·시각만 남고 30일 뒤 자동으로 지워져요. 목걸이는 이름과 펌웨어 id만 남고, 블루투스 주소나 이름·주소는 보내지 않아요.</p></div>
+    <div class="box"><h3>시제품의 한계</h3><p>지금 목걸이는 블루투스 보안이 없어, 근처의 다른 폰도 부저를 울릴 수 있어요(서버를 거치는 요청은 로그인한 가족만 가능). 앱도 시제품(디버그 빌드)이에요.</p></div>
+    <div class="box"><h3>목걸이를 바꿀 때</h3><p>어르신 폰 앱에서 [목걸이 찾기]로 새 목걸이를 고르고 [시작]만 다시 누르면 돼요. 연결 코드는 그대로예요.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer>REMEMBER WAY AI · 그럴게요 팀 · 화면 그림은 앱·웹앱에 실제로 나오는 글자를 옮긴 것이고, 연결 코드·좌표·목걸이 주소는 예시입니다. 기준: 앱 0.2.2(2026-11-21 판), 웹앱 2026-12.</footer>
+</body>
+</html>

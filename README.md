@@ -43,7 +43,7 @@
 
 ## 목걸이·어르신 폰 앱 설정 (가족용 설명서)
 
-[`docs/목걸이_앱_설명서.html`](docs/목걸이_앱_설명서.html) — 연결 코드 만들기 → 어르신 폰에 앱(APK) 설치 → 코드 넣기 → 블루투스로 목걸이 고르기 → [시작] → 연결 확인 → 멀리서 소리 울리기, 상태 글 뜻과 안 될 때까지 화면 그림과 함께 정리했어요. GitHub에서는 HTML 원문으로 보이니, 파일을 내려받아 브라우저로 열어 주세요.
+**https://rememberway.vercel.app/guide** (로그인 없이 누구나 열 수 있어요, 원본 [`public/guide.html`](public/guide.html)) — 연결 코드 만들기 → 어르신 폰에 앱(APK) 설치 → 코드 넣기 → 블루투스로 목걸이 고르기 → [시작] → 연결 확인 → 멀리서 소리 울리기, 상태 글 뜻과 안 될 때까지 화면 그림과 함께 정리했어요.
 
 - 앱 설치 파일: [Releases → `tracker-apk` → `RememberWay-location.apk`](https://github.com/dongm0-ai/rememberway/releases/tag/tracker-apk)
 - 목걸이 기술 정보(블루투스 약속·핀): [`hardware/README.md`](hardware/README.md)
